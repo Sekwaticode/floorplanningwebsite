@@ -3,25 +3,21 @@ import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
 import FAQs from "@/components/FAQs";
 import Contact from "@/components/Contact";
+import { getSiteContent } from "@/lib/cms/content";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Request a site assessment or quote for your flooring project.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { pageHeaders, site, services, faqs } = await getSiteContent();
+
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title="Let's talk floors."
-        intro="Request a site assessment or quote. We'll look at the existing surface, discuss your requirements and recommend the right solution."
-        surface="terrazzo"
-        image="/images/contact-image.jpg"
-        imageAlt="Bright room with a seamless white floor and floor-to-ceiling windows"
-      />
-      <ContactForm />
-      <FAQs />
+      <PageHeader {...pageHeaders.contact} />
+      <ContactForm site={site} services={services} />
+      <FAQs faqs={faqs} />
       <Contact />
     </>
   );

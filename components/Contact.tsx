@@ -1,10 +1,10 @@
-import { FC } from "react";
 import Button from "@/components/Button";
 import FoldHeading from "@/components/FoldHeading";
 import HazardStripe from "@/components/HazardStripe";
-import { site } from "@/lib/site";
+import { getSiteContent } from "@/lib/cms/content";
 
-const Contact: FC = () => {
+const Contact = async () => {
+  const { site } = await getSiteContent();
   return (
     <section id="contact" className="bg-hazard">
       <HazardStripe />

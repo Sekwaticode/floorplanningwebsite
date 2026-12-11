@@ -1,3 +1,6 @@
+// Built-in content: shown until Supabase is configured, and used as the
+// fallback if the database cannot be reached. Once Supabase is set up, edit
+// content at /admin instead (supabase/seed.sql loads these values).
 import type { SurfaceVariant } from "@/components/SurfaceSwatch";
 import type { Testimonial } from "@/components/ui/animated-testimonials";
 
@@ -227,3 +230,54 @@ export const projects: {
     alt: "Entrance floor by the front door",
   },
 ];
+
+export type PageSlug = "about" | "services" | "industries" | "contact";
+
+export type PageHeaderContent = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  surface: SurfaceVariant;
+  image?: string;
+  imageAlt: string;
+};
+
+/** Banner at the top of each inner page. */
+export const pageHeaders: Record<PageSlug, PageHeaderContent> = {
+  about: {
+    eyebrow: "About",
+    title: "Flooring specialists, start to finish.",
+    intro:
+      "Technical expertise, quality materials, professional surface preparation and skilled installation, combined to deliver floors built for long-term performance.",
+    surface: "sealed",
+    image: "/images/about-image.jpeg",
+    imageAlt: "Installer spreading a fresh grey floor coating with a squeegee",
+  },
+  services: {
+    eyebrow: "Services",
+    title: "Every surface, the right system.",
+    intro:
+      "From seamless epoxy to terrazzo and polished concrete, we install, repair and maintain floors that are built to perform.",
+    surface: "metallic",
+    image: "/images/services-image.jpg",
+    imageAlt: "Terrazzo sample tiles in a range of colours and aggregates",
+  },
+  industries: {
+    eyebrow: "Industries",
+    title: "Floors for the way you work.",
+    intro:
+      "Every environment puts different demands on a floor. We specify systems for the traffic, chemicals, hygiene and finish each space needs.",
+    surface: "epoxy",
+    image: "/images/services-pu_flooring.jpeg",
+    imageAlt: "Seamless matte PU floor in a bright open-plan living room",
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's talk floors.",
+    intro:
+      "Request a site assessment or quote. We'll look at the existing surface, discuss your requirements and recommend the right solution.",
+    surface: "terrazzo",
+    image: "/images/contact-image.jpg",
+    imageAlt: "Bright room with a seamless white floor and floor-to-ceiling windows",
+  },
+};

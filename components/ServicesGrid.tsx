@@ -1,8 +1,7 @@
-import { FC } from "react";
 import Link from "next/link";
 import FoldHeading from "@/components/FoldHeading";
 import SurfaceSwatch from "@/components/SurfaceSwatch";
-import { services } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms/content";
 
 type ServicesGridProps = {
   title?: string;
@@ -11,10 +10,11 @@ type ServicesGridProps = {
 };
 
 /** Compact card grid of services, linking through to the full services page. */
-const ServicesGrid: FC<ServicesGridProps> = ({
+const ServicesGrid = async ({
   title = "What we do",
-  limit = services.length,
-}) => {
+  limit,
+}: ServicesGridProps) => {
+  const { services } = await getSiteContent();
   return (
     <section className="section">
       <div className="container">

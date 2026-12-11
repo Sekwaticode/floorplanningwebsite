@@ -1,7 +1,7 @@
-import { FC } from "react";
-import { values } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms/content";
 
-const About: FC = () => {
+const About = async () => {
+  const { values } = await getSiteContent();
   return (
     <section id="about" className="section">
       <div className="container">

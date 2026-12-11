@@ -3,6 +3,7 @@ import PageHeader from "@/components/PageHeader";
 import Industries from "@/components/Industries";
 import Testimonials from "@/components/Testimonials";
 import CallToAction from "@/components/CallToAction";
+import { getSiteContent } from "@/lib/cms/content";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -10,17 +11,12 @@ export const metadata: Metadata = {
     "Flooring for industrial, logistics, hospitality, healthcare, commercial, retail, education and residential spaces.",
 };
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const { pageHeaders } = await getSiteContent();
+
   return (
     <>
-      <PageHeader
-        eyebrow="Industries"
-        title="Floors for the way you work."
-        intro="Every environment puts different demands on a floor. We specify systems for the traffic, chemicals, hygiene and finish each space needs."
-        surface="epoxy"
-        image="/images/services-pu_flooring.jpeg"
-        imageAlt="Seamless matte PU floor in a bright open-plan living room"
-      />
+      <PageHeader {...pageHeaders.industries} />
       <Industries />
       <Testimonials />
       <CallToAction title="Not sure which system fits?" />

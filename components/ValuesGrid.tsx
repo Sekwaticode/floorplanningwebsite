@@ -1,8 +1,8 @@
-import { FC } from "react";
 import FoldHeading from "@/components/FoldHeading";
-import { valueDetails, values } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms/content";
 
-const ValuesGrid: FC = () => {
+const ValuesGrid = async () => {
+  const { values, valueDetails } = await getSiteContent();
   return (
     <section className="section bg-stone-950 text-stone-100">
       <div className="container">

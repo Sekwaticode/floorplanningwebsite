@@ -3,8 +3,14 @@
 import { FC, FormEvent } from "react";
 import Button from "@/components/Button";
 import FoldHeading from "@/components/FoldHeading";
-import { services } from "@/lib/content";
-import { site } from "@/lib/site";
+import type { SiteContent } from "@/lib/cms/content";
+
+type QuoteFormProps = {
+  services: Pick<SiteContent["services"][number], "title">[];
+  /** Address the request is sent to. */
+  email: string;
+  className?: string;
+};
 
 const fieldClass =
   "mt-2 w-full rounded-xl border border-stone-400 bg-stone-100 px-4 py-3 text-base placeholder:text-stone-500 focus:border-stone-900 focus:outline-2 focus:outline-offset-2 focus:outline-hazard";
@@ -12,9 +18,11 @@ const labelClass = "text-sm font-semibold uppercase tracking-[0.14em]";
 
 /**
  * Quote request form. There is no backend yet, so submitting opens the
- * visitor's email app with the details filled in, addressed to `site.email`.
+ * visitor's email app with the details filled in, addressed to `email`.
  */
-export const QuoteForm: FC<{ className?: string }> = ({
+export const QuoteForm: FC<QuoteFormProps> = ({
+  services,
+  email,
   className = "border border-stone-300 bg-stone-100/60",
 }) => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -31,7 +39,7 @@ export const QuoteForm: FC<{ className?: string }> = ({
       get("message"),
     ].join("\n");
 
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
       "Site assessment request"
     )}&body=${encodeURIComponent(body)}`;
   };
@@ -80,7 +88,7 @@ export const QuoteForm: FC<{ className?: string }> = ({
 };
 
 /** Contact page section: contact details beside the quote form. */
-const ContactForm: FC = () => {
+const ContactForm: FC<Pick<SiteContent, "site" | "services">> = ({ site, services }) => {
   return (
     <section className="pb-24 md:pb-32">
       <div className="container grid lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] gap-12 lg:gap-16">
@@ -112,7 +120,7 @@ const ContactForm: FC = () => {
           </dl>
         </div>
 
-        <QuoteForm />
+        <QuoteForm services={services} email={site.email} />
       </div>
     </section>
   );

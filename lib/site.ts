@@ -1,5 +1,6 @@
 // Business details used across the site.
-// Every value marked PLACEHOLDER must be replaced before launch.
+// Built-in defaults: once Supabase is set up, edit these at /admin (Business
+// details, Social links). Every value marked PLACEHOLDER must be replaced.
 export const site = {
   name: "Surface Company", // PLACEHOLDER: company name
   tagline: "Specialist Flooring & Surface Solutions",

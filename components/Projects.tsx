@@ -1,14 +1,14 @@
-import { FC } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FoldHeading from "@/components/FoldHeading";
 import ImageCompare from "@/components/ui/image-compare";
-import { projects } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms/content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Completed surfacing jobs, each with a draggable before/after slider. */
-const Projects: FC = () => {
+const Projects = async () => {
+  const { projects } = await getSiteContent();
   return (
     <section id="projects" aria-labelledby="projects-title" className="section">
       <div className="container">

@@ -5,15 +5,18 @@ import Industries from "@/components/Industries";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
 import CallToAction from "@/components/CallToAction";
+import { getSiteContent } from "@/lib/cms/content";
 
-export default function Home() {
+export default async function Home() {
+  const { services, processSteps } = await getSiteContent();
+
   return (
     <>
       <Hero />
-      <Services />
+      <Services services={services} />
       <Projects />
       <Industries />
-      <Process />
+      <Process processSteps={processSteps} />
       <Testimonials />
       <CallToAction />
     </>

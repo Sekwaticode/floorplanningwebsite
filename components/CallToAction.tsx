@@ -1,8 +1,7 @@
-import { FC } from "react";
 import FoldHeading from "@/components/FoldHeading";
 import HazardStripe from "@/components/HazardStripe";
 import { QuoteForm } from "@/components/ContactForm";
-import { site } from "@/lib/site";
+import { getSiteContent } from "@/lib/cms/content";
 
 type CallToActionProps = {
   title?: string;
@@ -10,10 +9,11 @@ type CallToActionProps = {
 };
 
 /** Yellow quote section that closes each page, with the quote form built in. */
-const CallToAction: FC<CallToActionProps> = ({
+const CallToAction = async ({
   title = "Ready for a floor that performs?",
   text = "Request a site assessment and we'll recommend the right flooring system for your space.",
-}) => {
+}: CallToActionProps) => {
+  const { site, services } = await getSiteContent();
   return (
     <section id="quote" className="bg-hazard">
       <HazardStripe />
@@ -43,7 +43,11 @@ const CallToAction: FC<CallToActionProps> = ({
           </dl>
         </div>
 
-        <QuoteForm className="bg-stone-100 shadow-[0_10px_30px_rgb(0_0_0/0.08)]" />
+        <QuoteForm
+          services={services}
+          email={site.email}
+          className="bg-stone-100 shadow-[0_10px_30px_rgb(0_0_0/0.08)]"
+        />
       </div>
     </section>
   );

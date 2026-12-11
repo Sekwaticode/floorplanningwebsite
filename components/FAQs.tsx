@@ -4,9 +4,9 @@ import { FC, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 import FoldHeading from "@/components/FoldHeading";
-import { faqs } from "@/lib/content";
+import type { SiteContent } from "@/lib/cms/content";
 
-const FAQs: FC = () => {
+const FAQs: FC<Pick<SiteContent, "faqs">> = ({ faqs }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   return (

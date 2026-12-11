@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flooring website
 
-## Getting Started
+Next.js site with a Supabase-backed content manager at `/admin`.
 
-First, run the development server:
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Without Supabase configured, the site shows the
+built-in content from `lib/content.ts` and `lib/site.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content management (Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All website copy, images, services, projects, testimonials, FAQs, industries, process steps, values,
+page headers, contact details and social links are editable at **`/admin`**. Saving publishes the
+change immediately.
 
-## Learn More
+### One-time setup
 
-To learn more about Next.js, take a look at the following resources:
+1. **Create a Supabase project** at [supabase.com](https://supabase.com).
+2. **Create the tables.** In the Supabase dashboard, open **SQL Editor** and run, in order:
+   - `supabase/migrations/20261212000000_cms.sql` (tables, security rules and the `media` image bucket)
+   - `supabase/seed.sql` (loads the site's current content; run it once only)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   With the Supabase CLI you can instead run `supabase link` and then `supabase db push`, and run the seed file from the SQL editor.
+3. **Connect the site.** Copy `.env.example` to `.env.local` and fill in the values from
+   **Project Settings → API** (the project URL and the publishable / anon key). Restart `npm run dev`.
+   Add the same two variables to your hosting provider's environment settings.
+4. **Create an admin account.**
+   - Dashboard → **Authentication → Users → Add user**. Enter an email and password and tick
+     *Auto confirm user*.
+   - Then grant admin access in the **SQL Editor**:
+     ```sql
+     insert into public.admins (user_id)
+     select id from auth.users where email = 'you@example.com';
+     ```
+   - Recommended: turn off public sign-ups under **Authentication → Sign In / Providers**. Only users in the `admins` table can edit content, but there is no reason to let others create accounts.
+5. Sign in at `/admin/login`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### How it works
 
-## Deploy on Vercel
+| Piece | Where |
+| --- | --- |
+| Database schema and security rules | `supabase/migrations/` |
+| What's editable, and the form for each type | `lib/cms/schema.ts` |
+| Loading content for the site (cached) | `lib/cms/content.ts` (`getSiteContent()`) |
+| Admin pages | `app/admin/` |
+| Save, delete and reorder actions | `app/admin/actions.ts` |
+| Session refresh and login redirect | `proxy.ts` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Security:** anyone can read content, and only users listed in `public.admins` can change it. The
+  database enforces this with row level security, so it holds even when someone calls the Supabase API
+  directly. The admin pages and server actions check it as well.
+- **Caching:** the public pages are prerendered from a cached `getSiteContent()`. Saving in the admin
+  expires that cache (`updateTag("cms")`), so visitors see the change on their next page load. Edits
+  made directly in the Supabase table editor appear within an hour.
+- **Images** uploaded in the admin go to the public `media` storage bucket (max 10 MB). You can also
+  type a path to a file in `public/`, such as `/images/hero.jpg`.
+- **Fallback:** if Supabase can't be reached, the site serves the built-in content instead of
+  failing, and tries the database again a few minutes later.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Adding a new editable field
+
+1. Add the column in a new migration in `supabase/migrations/`.
+2. Add the field to the collection in `lib/cms/schema.ts` (this adds it to the admin form).
+3. Map it in `lib/cms/content.ts` and use it in the component.

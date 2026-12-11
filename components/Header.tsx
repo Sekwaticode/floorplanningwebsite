@@ -6,9 +6,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useAnimate } from "motion/react";
 import Button from "@/components/Button";
-import { navItems, site } from "@/lib/site";
+import { navItems } from "@/lib/site";
 
-const Header: FC = () => {
+const Header: FC<{ siteName: string }> = ({ siteName }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [navScope, navAnimate] = useAnimate();
   const pathname = usePathname();
@@ -96,7 +96,7 @@ const Header: FC = () => {
             className="pl-14 text-xl font-bold uppercase text-white whitespace-nowrap"
             onClick={handleLogoClick}
           >
-            {site.name}
+            {siteName}
           </Link>
 
           {/* Menu Button */}
@@ -153,7 +153,7 @@ const Header: FC = () => {
       {/* Emblem: kept outside the blended bar so it keeps its true colours */}
       <Link
         href="/"
-        aria-label={`${site.name} home`}
+        aria-label={`${siteName} home`}
         tabIndex={-1}
         className="fixed top-0 left-6 h-20 flex items-center"
         onClick={handleLogoClick}

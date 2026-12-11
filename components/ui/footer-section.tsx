@@ -13,7 +13,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { navItems, site } from "@/lib/site"
+import type { SiteSettings } from "@/lib/cms/content"
+import { navItems } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 // Dark mode for the footer: re-points the shadcn colour tokens for everything inside it.
@@ -69,7 +70,7 @@ const legal = [
   { label: "Terms & Conditions", href: "#todo-terms-and-conditions" }, // PLACEHOLDER
 ]
 
-function FooterSection() {
+function FooterSection({ site }: { site: SiteSettings }) {
   // Opens a WhatsApp chat with the team, pre-filled with the visitor's number.
   const handleWhatsApp = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()

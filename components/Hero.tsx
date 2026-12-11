@@ -1,8 +1,7 @@
-import { FC } from "react";
 import Button from "@/components/Button";
 import FoldHeading from "@/components/FoldHeading";
 import { WorkPageHero } from "@/components/ui/work-page-hero";
-import { site } from "@/lib/site";
+import { getSiteContent } from "@/lib/cms/content";
 
 const finishes = [
   { value: "01", label: "Epoxy" },
@@ -12,7 +11,8 @@ const finishes = [
   { value: "05", label: "Decorative" },
 ];
 
-const Hero: FC = () => {
+const Hero = async () => {
+  const { site } = await getSiteContent();
   return (
     <div id="home">
       <WorkPageHero

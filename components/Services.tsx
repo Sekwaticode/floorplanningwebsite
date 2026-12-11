@@ -7,7 +7,7 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Button from "@/components/Button";
 import FoldHeading from "@/components/FoldHeading";
 import SurfaceSwatch from "@/components/SurfaceSwatch";
-import { services } from "@/lib/content";
+import type { SiteContent } from "@/lib/cms/content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -15,7 +15,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Sticky scroll showcase: the left column holds still while the service
  * cards scroll past on the right, with a progress bar tracking the section.
  */
-const Services: FC = () => {
+const Services: FC<Pick<SiteContent, "services">> = ({ services }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);

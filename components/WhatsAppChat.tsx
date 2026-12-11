@@ -1,11 +1,10 @@
 "use client";
 
 import { FC, useState } from "react";
-import { site } from "@/lib/site";
 import "./whatsapp-chat.css";
 
 /** Sticky WhatsApp button, bottom-right on every page, with a small chat pop-up. Opens only when clicked. */
-const WhatsAppChat: FC = () => {
+const WhatsAppChat: FC<{ whatsapp: string }> = ({ whatsapp }) => {
   const [open, setOpen] = useState(false);
   const state = open ? "open" : "closed";
 
@@ -55,7 +54,7 @@ const WhatsAppChat: FC = () => {
         </div>
         <a
           className="chat-button"
-          href={`https://api.whatsapp.com/send?phone=${site.whatsapp}`}
+          href={`https://api.whatsapp.com/send?phone=${whatsapp}`}
           rel="nofollow noreferrer"
           target="_blank"
           tabIndex={open ? undefined : -1}

@@ -1,8 +1,8 @@
-import { FC } from "react";
 import FoldHeading from "@/components/FoldHeading";
-import { industries } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms/content";
 
-const Industries: FC = () => {
+const Industries = async () => {
+  const { industries } = await getSiteContent();
   return (
     <section id="industries" className="section bg-stone-100">
       <div className="container">

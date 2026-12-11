@@ -4,13 +4,13 @@ import { FC, useRef } from "react";
 import { motion, useScroll } from "motion/react";
 import FoldHeading from "@/components/FoldHeading";
 import SurfaceSwatch from "@/components/SurfaceSwatch";
-import { processSteps } from "@/lib/content";
+import type { SiteContent } from "@/lib/cms/content";
 
 /**
  * Animated timeline: the line fills as you scroll, with each step's dot
  * pinned to the middle of the screen while its content passes.
  */
-const Process: FC = () => {
+const Process: FC<Pick<SiteContent, "processSteps">> = ({ processSteps }) => {
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
