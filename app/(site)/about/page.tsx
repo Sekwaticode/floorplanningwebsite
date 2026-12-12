@@ -5,19 +5,38 @@ import ValuesGrid from "@/components/ValuesGrid";
 import Process from "@/components/Process";
 import FAQs from "@/components/FAQs";
 import CallToAction from "@/components/CallToAction";
+import JsonLd from "@/components/JsonLd";
 import { getSiteContent } from "@/lib/cms/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "A South African specialist flooring and surface-solutions company providing high-performance flooring systems.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { pageHeaders } = await getSiteContent();
+  return pageMetadata({
+    title: "About Us – Specialist Flooring Contractors",
+    description:
+      "A South African specialist flooring and surface-solutions company. Proper surface preparation, quality materials and skilled installation for floors built to last.",
+    path: "/about",
+    image: pageHeaders.about.image,
+    imageAlt: pageHeaders.about.imageAlt,
+  });
+}
 
 export default async function AboutPage() {
   const { pageHeaders, processSteps, faqs } = await getSiteContent();
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={faqSchema} />
       <PageHeader {...pageHeaders.about} />
       <About />
       <ValuesGrid />

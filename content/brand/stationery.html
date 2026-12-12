@@ -110,6 +110,28 @@ pre{overflow-x:auto;background:#111;color:#e9e9e4;padding:14px;border-radius:6px
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:no-preference){.toast{transition:opacity .2s}}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+/* business cards */
+.bcw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:26px;align-items:start}
+.bcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.bcards figure figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.bcard{aspect-ratio:90/50;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.08);position:relative;overflow:hidden;container-type:inline-size;font-family:Archivo,Arial,sans-serif}
+.bcard.front{background:#fff;display:grid;place-items:center;--ink:#111;--slab:#111;--grout:#fff}
+.bcard.front svg{width:88%;height:auto;display:block}
+.bcard.back{background:#111;color:#fff;--slab:#111;--grout:#fff}
+.bcard .in{position:absolute;inset:0;padding:0 7cqw 0 18cqw;display:flex;flex-direction:column;justify-content:center}
+.bcard .edge{position:absolute;left:0;top:0;width:10cqw;height:100%;display:block}
+.bcard .nm{font-stretch:112.5%;font-weight:800;font-size:7.2cqw;line-height:1.1;letter-spacing:-.01em}
+.bcard .rl{font-size:4.3cqw;color:#c9c9c4;margin:.8cqw 0 5.5cqw}
+.bcard .ct{font-size:4.3cqw;line-height:1.6;overflow-wrap:anywhere}
+.bcard .ph{color:#F4B71A;font-weight:700}
+.bcform{display:grid;gap:12px}
+.bcform label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.bcform input{font:inherit;font-size:15px;font-weight:400;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.bcform input:focus-visible{outline:2px solid var(--b);outline-offset:1px}
+.spec{margin:0;padding-left:1.2em;font-size:14px;color:var(--soft)}
+.spec li{margin-bottom:4px}
+@media(max-width:1000px){.bcw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bcards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}.emw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sheets{grid-template-columns:minmax(0,1fr)}.hero .who{font-size:14px}}
@@ -136,14 +158,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <header class="band hero">
 <div class="wrap top">
 <div><h1>Surface Company stationery</h1>
-<p class="lede">Letterhead, invoice, quotation, email signatures and email templates, all in the brand kit's colours and type.</p></div>
+<p class="lede">Letterhead, invoice, quotation, business cards, email signatures and email templates, all in the brand kit's colours and type.</p></div>
 <div class="who"><b>Bonga Masilela</b>, Owner<br>076 789 4689<br>bonga@surfacecompany.co.za<br>info@surfacecompany.co.za<br>surfacecompany.co.za</div>
 </div>
 </header>
 <svg class="strip" aria-hidden="true"><rect width="100%" height="30" fill="url(#floorS)"/></svg>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#print">Letterhead, invoice &amp; quote</a><a href="#signature">Email signature</a><a href="#emails">Email templates</a><a href="#missing">Details still needed</a>
+<a href="#print">Letterhead, invoice &amp; quote</a><a href="#cards">Business cards</a><a href="#signature">Email signature</a><a href="#emails">Email templates</a><a href="#missing">Details still needed</a>
 </nav>
 
 <main>
@@ -188,6 +210,32 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <p class="note">The client, the line items and the prices on the invoice and quote are samples, there to show the layout. Grey underlined gaps are details I still need from you.</p>
 </div></section>
 
+<section class="band" id="cards"><div class="wrap">
+<h2>Business cards</h2>
+<p class="lede">Standard South African size, 90 × 50 mm. White front with the primary logo; charcoal back with a tile edge, the name in ExtraBold and the phone number in yellow. Change the details to make a card for anyone on the team.</p>
+<div class="bcw">
+<div class="bcards">
+<figure><div class="bcard front"><svg viewBox="0 0 788 189" role="img" aria-label="Surface Company logo"><use href="#sc-hl"/></svg></div><figcaption>Front</figcaption></figure>
+<figure><div class="bcard back" id="bcBack"><svg class="edge" viewBox="0 0 120 720" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><use href="#sc-tile" x="0" y="0" width="120" height="120"/><use href="#sc-tile" x="0" y="120" width="120" height="120"/><use href="#sc-tile" x="0" y="240" width="120" height="120"/><use href="#sc-tile" x="0" y="360" width="120" height="120"/><use href="#sc-tile" x="0" y="480" width="120" height="120"/><use href="#sc-tile" x="0" y="600" width="120" height="120"/></svg><div class="in"><div class="nm" data-bcv="name">Bonga Masilela</div><div class="rl" data-bcv="role">Owner</div><div class="ct"><span class="ph" data-bcv="phone">076 789 4689</span><br><span data-bcv="email">bonga@surfacecompany.co.za</span><br><span data-bcv="web">surfacecompany.co.za</span></div></div></div><figcaption>Back</figcaption></figure>
+</div>
+<div class="card" style="background:var(--panel)">
+<form class="bcform" id="bcForm" autocomplete="off">
+<label>Name<input name="name" value="Bonga Masilela"></label>
+<label>Role<input name="role" value="Owner"></label>
+<label>Phone<input name="phone" value="076 789 4689"></label>
+<label>Email<input name="email" value="bonga@surfacecompany.co.za"></label>
+<label>Website<input name="web" value="surfacecompany.co.za"></label>
+</form>
+<div class="btns"><button class="pri" type="button" id="bcPrint">Open print file</button><button type="button" id="bcReset">Reset</button></div>
+<ul class="spec">
+<li><b>Trim size:</b> 90 × 50 mm, with 3 mm bleed on every side (96 × 56 mm print file).</li>
+<li><b>Paper:</b> 350 gsm or heavier, matt or silk. Print both sides in full colour.</li>
+<li><b>To save as PDF:</b> in the print window choose <i>Save as PDF</i>, margins <i>None</i>, scale <i>100%</i>, and turn on <i>Background graphics</i>. Page 1 is the front, page 2 the back.</li>
+<li>Send the PDF to the printer and ask for a proof before the full run.</li>
+</ul>
+</div>
+</div>
+</div></section>
 <section class="band" id="signature"><div class="wrap">
 <h2>Email signature</h2>
 <p class="lede">Two versions: one for Bonga's own mailbox and one for the shared info@ inbox. Both are plain HTML tables with the logo as a PNG, so they hold together in Gmail, Outlook and Apple Mail.</p>
@@ -267,6 +315,45 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener(
 document.getElementById('emCopy').addEventListener('click',()=>copy(EM[cur].html,'Email code'));
 show(0);
 document.querySelectorAll('.grow').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.sheet');const on=f.classList.toggle('big');b.textContent=on?'View smaller':'View larger';if(on)f.scrollIntoView({block:'start'})}));
+}
+</script>
+<script>
+{
+const form=document.getElementById('bcForm');
+const defaults=Object.fromEntries([...form.elements].filter(e=>e.name).map(e=>[e.name,e.value]));
+const val=()=>Object.fromEntries([...form.elements].filter(e=>e.name).map(e=>[e.name,e.value.trim()]));
+const render=()=>{const v=val();document.querySelectorAll('[data-bcv]').forEach(el=>{el.textContent=v[el.dataset.bcv]||''})};
+form.addEventListener('input',render);
+document.getElementById('bcReset').addEventListener('click',()=>{for(const [k,x] of Object.entries(defaults))form.elements[k].value=x;render()});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('bcPrint').addEventListener('click',()=>{
+const v=val();
+const defs=['sc-hl','sc-tile'].map(id=>document.getElementById(id).outerHTML).join('');
+const edge=document.querySelector('#bcBack .edge').outerHTML;
+const html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Business card – '+esc(v.name)+'</title>'
++'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
++'<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">'
++'<style>@page{size:96mm 56mm;margin:0}*{box-sizing:border-box}html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
++'body{font-family:Archivo,Arial,sans-serif;background:#888}'
++'.pg{width:96mm;height:56mm;position:relative;overflow:hidden;break-after:page;margin:0 auto 6mm}'
++'.pg.f{background:#fff}.pg.b{background:#111;color:#fff}'
++'.t{position:absolute;left:3mm;top:3mm;width:90mm;height:50mm;container-type:inline-size}'
++'.f{--ink:#111;--slab:#111;--grout:#fff}.b{--slab:#111;--grout:#fff}.f .t{display:grid;place-items:center}.f svg.logo{width:88%;height:auto;display:block}'
++'.b .edge{position:absolute;left:0;top:0;width:12mm;height:56mm;display:block}'
++'.b .in{position:absolute;inset:0;padding:0 7cqw 0 18cqw;display:flex;flex-direction:column;justify-content:center}'
++'.nm{font-stretch:112.5%;font-weight:800;font-size:7.2cqw;line-height:1.1;letter-spacing:-.01em}'
++'.rl{font-size:4.3cqw;color:#c9c9c4;margin:.8cqw 0 5.5cqw}.ct{font-size:4.3cqw;line-height:1.6}.ph{color:#F4B71A;font-weight:700}'
++'@media print{body{background:none}.pg{margin:0}}</style></head><body>'
++'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+defs+'</defs></svg>'
++'<div class="pg f"><div class="t"><svg class="logo" viewBox="0 0 788 189"><use href="#sc-hl"/></svg></div></div>'
++'<div class="pg b">'+edge.replace('viewBox="0 0 120 720"','viewBox="0 0 120 560"')+'<div class="t"><div class="in"><div class="nm">'+esc(v.name)+'</div><div class="rl">'+esc(v.role)+'</div>'
++'<div class="ct"><span class="ph">'+esc(v.phone)+'</span><br>'+esc(v.email)+'<br>'+esc(v.web)+'</div></div></div></div>'
++'<script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))<\/script></body></html>';
+const url=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+const w=window.open(url,'_blank');
+if(!w)location.href=url;
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+});
 }
 </script>
 </body>

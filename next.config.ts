@@ -6,6 +6,11 @@ const supabaseHost = supabaseUrl ? new URL(supabaseUrl) : null;
 
 const nextConfig: NextConfig = {
   /* config options here */
+  env: {
+    // Public address for canonical links, the sitemap and social previews.
+    // Falls back to Netlify's primary site URL (the URL build variable).
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "",
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // Brand documents are read from disk at request time; ship them with the server.

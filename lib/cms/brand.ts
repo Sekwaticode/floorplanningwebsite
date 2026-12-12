@@ -23,7 +23,7 @@ export const brandDocs: BrandDoc[] = [
     file: "stationery.html",
     title: "Corporate stationery",
     description:
-      "A4 letterhead, tax invoice and quotation, email signatures, and HTML email templates for quotes, invoices and bookings, with copyable code.",
+      "A4 letterhead, tax invoice and quotation, business cards with a print-ready file, email signatures, and HTML email templates for quotes, invoices, bookings and general letters.",
   },
 ];
 
