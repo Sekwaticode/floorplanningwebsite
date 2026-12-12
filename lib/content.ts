@@ -110,6 +110,9 @@ export const processSteps: {
   title: string;
   text: string;
   surface: SurfaceVariant;
+  /** Photo for the step; falls back to the generated surface swatch. */
+  image?: string;
+  imageAlt?: string;
 }[] = [
   {
     step: "Step 01",

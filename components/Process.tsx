@@ -1,6 +1,7 @@
 "use client";
 
 import { FC, useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll } from "motion/react";
 import FoldHeading from "@/components/FoldHeading";
 import SurfaceSwatch from "@/components/SurfaceSwatch";
@@ -41,7 +42,7 @@ const Process: FC<Pick<SiteContent, "processSteps">> = ({ processSteps }) => {
             />
           </div>
 
-          {processSteps.map(({ step, title, text, surface }) => (
+          {processSteps.map(({ step, title, text, surface, image, imageAlt }) => (
             <div
               key={step}
               className="relative grid grid-cols-[64px_1fr] md:grid-cols-[1fr_180px_1fr] py-16 md:py-20"
@@ -63,8 +64,18 @@ const Process: FC<Pick<SiteContent, "processSteps">> = ({ processSteps }) => {
                 <p className="text-lg md:text-xl text-stone-300 mb-10 md:mb-14">
                   {text}
                 </p>
-                <div className="overflow-hidden rounded-xl aspect-[16/10] max-w-[480px]">
-                  <SurfaceSwatch variant={surface} className="size-full" />
+                <div className="relative overflow-hidden rounded-xl aspect-[16/10] max-w-[480px]">
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt={imageAlt ?? ""}
+                      fill
+                      sizes="(min-width: 768px) 480px, 100vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <SurfaceSwatch variant={surface} className="size-full" />
+                  )}
                 </div>
               </div>
             </div>

@@ -22,8 +22,10 @@ change immediately.
 
 1. **Create a Supabase project** at [supabase.com](https://supabase.com).
 2. **Create the tables.** In the Supabase dashboard, open **SQL Editor** and run, in order:
-   - `supabase/migrations/20261212000000_cms.sql` (tables, security rules and the `media` image bucket)
+   - every file in `supabase/migrations/`, oldest first (tables, security rules, the `media` image bucket, and later additions such as process step images)
    - `supabase/seed.sql` (loads the site's current content; run it once only)
+
+   When a new migration file is added later, run just that file.
 
    With the Supabase CLI you can instead run `supabase link` and then `supabase db push`, and run the seed file from the SQL editor.
 3. **Connect the site.** Copy `.env.example` to `.env.local` and fill in the values from

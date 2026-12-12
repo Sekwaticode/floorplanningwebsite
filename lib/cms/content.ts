@@ -147,6 +147,8 @@ export async function getSiteContent(): Promise<SiteContent> {
           title: str(r.title),
           text: str(r.text),
           surface: surface(r.surface),
+          image: optional(r.image),
+          imageAlt: str(r.image_alt),
         }))
       : defaults.processSteps,
     faqs: faqs

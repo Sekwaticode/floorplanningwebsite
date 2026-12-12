@@ -174,7 +174,9 @@ export const collections: Collection[] = [
       { name: "step", label: "Step label", type: "text", required: true, help: 'e.g. "Step 01"' },
       { name: "title", label: "Title", type: "text", required: true },
       { name: "text", label: "Text", type: "textarea" },
-      { name: "surface", label: "Texture", type: "surface" },
+      { name: "image", label: "Image", type: "image", help: "Leave empty to show a generated surface texture." },
+      { name: "image_alt", label: "Image description (alt text)", type: "text" },
+      { name: "surface", label: "Fallback texture", type: "surface" },
     ],
   },
   {
