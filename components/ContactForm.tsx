@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, FormEvent } from "react";
+import { FC, FormEvent, useState } from "react";
 import Button from "@/components/Button";
 import FoldHeading from "@/components/FoldHeading";
 import type { SiteContent } from "@/lib/cms/content";
@@ -16,19 +16,57 @@ const fieldClass =
   "mt-2 w-full rounded-xl border border-stone-400 bg-stone-100 px-4 py-3 text-base placeholder:text-stone-500 focus:border-stone-900 focus:outline-2 focus:outline-offset-2 focus:outline-hazard";
 const labelClass = "text-sm font-semibold uppercase tracking-[0.14em]";
 
+/** Web3Forms access key (public by design; set in .env.local and on the host). */
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
 /**
- * Quote request form. There is no backend yet, so submitting opens the
- * visitor's email app with the details filled in, addressed to `email`.
+ * Quote request form. Sends through Web3Forms, which emails the request to
+ * the address registered with the access key. Without a key it falls back to
+ * opening the visitor's email app, addressed to `email`.
  */
 export const QuoteForm: FC<QuoteFormProps> = ({
   services,
   email,
   className = "border border-stone-300 bg-stone-100/60",
 }) => {
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<Status>("idle");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const get = (key: string) => String(data.get(key) ?? "").trim();
+
+    if (WEB3FORMS_KEY) {
+      setStatus("sending");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Site assessment request from ${get("name")}`,
+            from_name: "Website quote form",
+            replyto: get("email"),
+            name: get("name"),
+            email: get("email"),
+            phone: get("phone") || "-",
+            service: get("service") || "Not sure yet",
+            message: get("message"),
+            botcheck: data.get("botcheck") ? true : "",
+          }),
+        });
+        const result = (await res.json()) as { success?: boolean };
+        if (!res.ok || !result.success) throw new Error("Web3Forms rejected the request");
+        form.reset();
+        setStatus("sent");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
 
     const body = [
       `Name: ${get("name")}`,
@@ -49,6 +87,8 @@ export const QuoteForm: FC<QuoteFormProps> = ({
       onSubmit={handleSubmit}
       className={`grid sm:grid-cols-2 gap-x-6 gap-y-6 rounded-[20px] p-6 md:p-10 ${className}`}
     >
+      {/* Spam trap: hidden from people, filled in by bots. */}
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" />
       <label className="block">
         <span className={labelClass}>Name</span>
         <input name="name" required autoComplete="name" className={fieldClass} />
@@ -80,8 +120,23 @@ export const QuoteForm: FC<QuoteFormProps> = ({
           className={fieldClass}
         />
       </label>
-      <div className="sm:col-span-2">
-        <Button type="submit">Send Request</Button>
+      <div className="sm:col-span-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button type="submit" disabled={status === "sending"} className="disabled:opacity-60">
+          {status === "sending" ? "Sending…" : "Send Request"}
+        </Button>
+        <p role="status" aria-live="polite" className="text-sm">
+          {status === "sent" &&
+            "Thank you, your request has been sent. We'll be in touch to arrange a site assessment."}
+          {status === "error" && (
+            <span className="text-red-700">
+              Sorry, that didn&apos;t send. Please try again, or email us at{" "}
+              <a href={`mailto:${email}`} className="underline">
+                {email}
+              </a>
+              .
+            </span>
+          )}
+        </p>
       </div>
     </form>
   );

@@ -6,4 +6,4 @@
   # level security protects the data), so don't fail the build when the
   # secrets scanner finds them. Never list a secret key (sb_secret_… or
   # service_role) here, and never give one a NEXT_PUBLIC_ name.
-  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SUPABASE_URL"
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY"
