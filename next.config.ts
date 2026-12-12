@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Brand documents are read from disk at request time; ship them with the server.
+  outputFileTracingIncludes: {
+    "/admin/brand/[doc]": ["./content/brand/**"],
+  },
   images: {
     remotePatterns: supabaseHost
       ? [

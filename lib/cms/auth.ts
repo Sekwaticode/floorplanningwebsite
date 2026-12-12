@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { createSessionClient } from "@/lib/supabase/server";
 
 export type AdminSession = {
@@ -14,6 +15,9 @@ export type AdminSession = {
  * with row level security, so this check is for showing the right UI.
  */
 export async function getAdminSession(): Promise<AdminSession | null> {
+  // Checking the session compares the token's expiry with the current time,
+  // so it must run per request, never during prerendering.
+  await connection();
   const supabase = await createSessionClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;

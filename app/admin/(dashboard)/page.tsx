@@ -27,6 +27,17 @@ export default function AdminHome() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/admin/brand"
+                    className="block h-full rounded-2xl border border-stone-900 bg-stone-950 p-5 text-stone-100 transition-colors hover:border-hazard"
+                  >
+                    <h2 className="font-semibold">Brand &amp; stationery</h2>
+                    <p className="mt-1 text-sm text-stone-400">
+                      Brand kit, letterhead, invoice and quote templates, email signatures.
+                    </p>
+                  </Link>
+                </li>
               </ul>
             </>
           )}

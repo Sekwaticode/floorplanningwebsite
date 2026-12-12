@@ -23,6 +23,9 @@ export default function DashboardLayout({ children }: LayoutProps<"/admin">) {
                 <NavLink href={`/admin/${c.key}`}>{c.label}</NavLink>
               </li>
             ))}
+            <li className="lg:mt-3 lg:border-t lg:border-stone-800 lg:pt-3">
+              <NavLink href="/admin/brand">Brand &amp; stationery</NavLink>
+            </li>
           </ul>
         </nav>
         <form action={signOut} className="p-3 border-t border-stone-800">
