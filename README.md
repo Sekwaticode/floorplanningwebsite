@@ -18,6 +18,10 @@ All website copy, images, services, projects, testimonials, FAQs, industries, pr
 page headers, contact details and social links are editable at **`/admin`**. Saving publishes the
 change immediately.
 
+Whole sections (for example Testimonials) can be switched off under **Page sections**. A hidden
+section disappears from every page it appears on, and its content is kept for when it is switched
+back on. Testimonials starts hidden.
+
 ### One-time setup
 
 1. **Create a Supabase project** at [supabase.com](https://supabase.com).

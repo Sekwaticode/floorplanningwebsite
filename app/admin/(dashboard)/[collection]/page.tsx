@@ -80,6 +80,17 @@ async function Items({ collection, session }: { collection: Collection; session:
                 ▸
               </span>
               <span className="min-w-0 flex-1 truncate font-medium">{title}</span>
+              {collection.visibleField && (
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    row[collection.visibleField] === false
+                      ? "bg-stone-200 text-stone-600"
+                      : "bg-green-100 text-green-800"
+                  }`}
+                >
+                  {row[collection.visibleField] === false ? "Hidden" : "Shown"}
+                </span>
+              )}
               {!collection.fixed && (
                 <ItemControls
                   collectionKey={collection.key}

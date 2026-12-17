@@ -24,6 +24,7 @@ export type FieldType =
   | "surface"
   | "image"
   | "rating"
+  | "toggle"
   | "readonly";
 
 export type Field = {
@@ -49,6 +50,8 @@ export type Collection = {
   singleton?: boolean;
   /** Rows can be edited but not added, removed or reordered. */
   fixed?: boolean;
+  /** Boolean field that, when false, marks the item "Hidden" in the list. */
+  visibleField?: string;
 };
 
 export const collections: Collection[] = [
@@ -69,6 +72,26 @@ export const collections: Collection[] = [
         label: "WhatsApp number",
         type: "text",
         help: "International format, digits only: no +, spaces or leading 0 (e.g. 27821234567).",
+      },
+    ],
+  },
+  {
+    key: "sections",
+    table: "site_sections",
+    label: "Page sections",
+    description:
+      "Show or hide whole sections of the website, e.g. hide Testimonials until you have real ones.",
+    titleField: "label",
+    fixed: true,
+    visibleField: "visible",
+    fields: [
+      { name: "label", label: "Section", type: "readonly" },
+      { name: "location", label: "Appears on", type: "readonly" },
+      {
+        name: "visible",
+        label: "Show this section on the website",
+        type: "toggle",
+        help: "When unticked, the section is hidden on every page it appears on. Its content is kept.",
       },
     ],
   },

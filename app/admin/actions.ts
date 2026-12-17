@@ -65,6 +65,11 @@ function parseFields(
 
   for (const field of collection.fields) {
     if (field.type === "readonly") continue;
+    if (field.type === "toggle") {
+      // An unticked checkbox is left out of the form data entirely.
+      values[field.name] = formData.get(field.name) === "on";
+      continue;
+    }
     const raw = String(formData.get(field.name) ?? "").trim();
 
     if (raw.length > MAX_LENGTH) return { error: `${field.label} is too long.` };

@@ -284,3 +284,38 @@ export const pageHeaders: Record<PageSlug, PageHeaderContent> = {
     imageAlt: "Bright room with a seamless white floor and floor-to-ceiling windows",
   },
 };
+
+/**
+ * Whole sections that can be hidden from the admin (Page sections). Keys
+ * match the rows in the site_sections table. These are the defaults used
+ * until Supabase is set up, or if the table can't be read.
+ */
+export const sectionKeys = [
+  "hero",
+  "about",
+  "values",
+  "services",
+  "projects",
+  "industries",
+  "process",
+  "testimonials",
+  "faqs",
+  "cta",
+  "contact",
+] as const;
+
+export type SectionKey = (typeof sectionKeys)[number];
+
+export const sections: Record<SectionKey, boolean> = {
+  hero: true,
+  about: true,
+  values: true,
+  services: true,
+  projects: true,
+  industries: true,
+  process: true,
+  testimonials: false, // Hidden until real client testimonials are added.
+  faqs: true,
+  cta: true,
+  contact: true,
+};

@@ -93,6 +93,22 @@ export function ItemForm({ collection, item, submitLabel = "Save", onSaved }: It
                 {help}
               </div>
             );
+          case "toggle":
+            return (
+              <div key={field.name}>
+                <label htmlFor={id} className="flex cursor-pointer items-center gap-3 text-sm font-medium">
+                  <input
+                    id={id}
+                    name={field.name}
+                    type="checkbox"
+                    defaultChecked={item?.[field.name] !== false}
+                    className="size-5 accent-stone-900"
+                  />
+                  {field.label}
+                </label>
+                {help}
+              </div>
+            );
           case "rating":
             return (
               <div key={field.name}>

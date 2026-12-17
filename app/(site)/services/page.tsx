@@ -19,14 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const { pageHeaders, services } = await getSiteContent();
+  const { pageHeaders, services, sections: show } = await getSiteContent();
 
   return (
     <>
       <PageHeader {...pageHeaders.services} />
-      <Services services={services} />
-      <Projects />
-      <CallToAction />
+      {show.services && <Services services={services} />}
+      {show.projects && <Projects />}
+      {show.cta && <CallToAction />}
     </>
   );
 }

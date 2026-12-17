@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const { pageHeaders, processSteps, faqs } = await getSiteContent();
+  const { pageHeaders, processSteps, faqs, sections: show } = await getSiteContent();
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -36,13 +36,13 @@ export default async function AboutPage() {
 
   return (
     <>
-      <JsonLd data={faqSchema} />
+      {show.faqs && <JsonLd data={faqSchema} />}
       <PageHeader {...pageHeaders.about} />
-      <About />
-      <ValuesGrid />
-      <Process processSteps={processSteps} />
-      <FAQs faqs={faqs} />
-      <CallToAction />
+      {show.about && <About />}
+      {show.values && <ValuesGrid />}
+      {show.process && <Process processSteps={processSteps} />}
+      {show.faqs && <FAQs faqs={faqs} />}
+      {show.cta && <CallToAction />}
     </>
   );
 }

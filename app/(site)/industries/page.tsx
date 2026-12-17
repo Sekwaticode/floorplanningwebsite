@@ -19,14 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function IndustriesPage() {
-  const { pageHeaders } = await getSiteContent();
+  const { pageHeaders, sections: show } = await getSiteContent();
 
   return (
     <>
       <PageHeader {...pageHeaders.industries} />
-      <Industries />
-      <Testimonials />
-      <CallToAction title="Not sure which system fits?" />
+      {show.industries && <Industries />}
+      {show.testimonials && <Testimonials />}
+      {show.cta && <CallToAction title="Not sure which system fits?" />}
     </>
   );
 }

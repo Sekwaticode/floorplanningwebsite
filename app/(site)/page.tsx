@@ -21,17 +21,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const { services, processSteps } = await getSiteContent();
+  const { services, processSteps, sections: show } = await getSiteContent();
 
   return (
     <>
-      <Hero />
-      <Services services={services} />
-      <Projects />
-      <Industries />
-      <Process processSteps={processSteps} />
-      <Testimonials />
-      <CallToAction />
+      {show.hero && <Hero />}
+      {show.services && <Services services={services} />}
+      {show.projects && <Projects />}
+      {show.industries && <Industries />}
+      {show.process && <Process processSteps={processSteps} />}
+      {show.testimonials && <Testimonials />}
+      {show.cta && <CallToAction />}
     </>
   );
 }

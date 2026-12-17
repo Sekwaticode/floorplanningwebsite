@@ -22,6 +22,8 @@ export type SiteContent = {
   faqs: typeof defaults.faqs;
   testimonials: typeof defaults.testimonials;
   projects: typeof defaults.projects;
+  /** Which whole sections are shown. Set in the admin under Page sections. */
+  sections: Record<defaults.SectionKey, boolean>;
 };
 
 type Row = Record<string, unknown>;
@@ -42,6 +44,7 @@ const builtInContent: SiteContent = {
   faqs: defaults.faqs,
   testimonials: defaults.testimonials,
   projects: defaults.projects,
+  sections: defaults.sections,
 };
 
 /**
@@ -78,7 +81,7 @@ export async function getSiteContent(): Promise<SiteContent> {
     return data as Row[];
   };
 
-  const [settings, socials, pages, services, values, industries, steps, faqs, testimonials, projects] =
+  const [settings, socials, pages, services, values, industries, steps, faqs, testimonials, projects, sectionRows] =
     await Promise.all(
       [
         "site_settings",
@@ -91,6 +94,7 @@ export async function getSiteContent(): Promise<SiteContent> {
         "faqs",
         "testimonials",
         "projects",
+        "site_sections",
       ].map(load)
     );
 
@@ -109,6 +113,13 @@ export async function getSiteContent(): Promise<SiteContent> {
       ? socials.map((r) => ({ label: str(r.label), href: str(r.href) }))
       : defaultSite.socials,
   };
+
+  // Sections missing from the table keep their built-in default.
+  const sections = { ...defaults.sections };
+  for (const r of sectionRows ?? []) {
+    const key = str(r.key) as defaults.SectionKey;
+    if (key in sections) sections[key] = r.visible !== false;
+  }
 
   const pageHeaders = { ...defaults.pageHeaders };
   for (const r of pages ?? []) {
@@ -176,5 +187,6 @@ export async function getSiteContent(): Promise<SiteContent> {
           alt: str(r.alt),
         }))
       : defaults.projects,
+    sections,
   };
 }
